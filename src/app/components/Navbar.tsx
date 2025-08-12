@@ -1,12 +1,17 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+const navLinks = [
+  { name: "Home", href: "/" },
+  { name: "About", href: "/about" },
+  { name: "Contact", href: "/contact" },
+  { name: "Blog", href: "/blog" },
+];
 
 const Navbar = () => {
-  const navLinks = [
-    { name: "Home", href: "/" },
-    { name: "About", href: "/about" },
-    { name: "Contact", href: "/contact" },
-    { name: "Blog", href: "/blog" },
-  ];
+  const pathName = usePathname();
 
   return (
     <div className="navbar bg-base-100 border-b  max-w-7xl mx-auto shadow-sm">
@@ -34,17 +39,24 @@ const Navbar = () => {
             className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow"
           ></ul>
         </div>
+
         <Link href={"/"} className="btn btn-ghost text-xl">
           Logo
         </Link>
       </div>
       <div className="navbar-center hidden lg:flex">
         <ul className="menu menu-horizontal px-1">
-          {navLinks.map((item, idx) => (
-            <li key={idx}>
-              <Link href={item.href}>{item.name}</Link>
-            </li>
-          ))}
+          {navLinks.map((item, idx) => {
+            const activePathName = pathName === item.href;
+            return (
+              <li
+                className={activePathName ? "border-b pb-2" : undefined}
+                key={idx}
+              >
+                <Link href={item.href}>{item.name}</Link>
+              </li>
+            );
+          })}
         </ul>
       </div>
       <div className="navbar-end">
