@@ -1,3 +1,11 @@
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: {
+    absolute: "Blog page replace",
+  },
+};
+
 const Blog = () => {
   return (
     <div>
