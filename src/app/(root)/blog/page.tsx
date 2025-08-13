@@ -1,17 +1,37 @@
-import { Metadata } from "next";
+import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: {
-    absolute: "Blog page replace",
+const blogPosts = [
+  {
+    id: 1,
+    title: "Learn Next.js",
+    slug: "nextjs-course",
+    from: "homepage",
   },
-};
+  {
+    id: 2,
+    title: "Tailwind css guide",
+    slug: "tailwind-guide",
+    from: "newsletter",
+  },
+  {
+    id: 3,
+    title: "Master React Hooks",
+    slug: "react-hooks",
+    from: "twitter",
+  },
+];
 
-const Blog = () => {
+const BlogPage = () => {
   return (
     <div>
-      <h2>Blog page</h2>
+      <h1 className="text-semibold mb-4 text-2xl">Blog Posts</h1>
+      {blogPosts.map((post) => (
+        <li key={post.id}>
+          <Link href={`/blog/${post.slug}`}>{post.title}</Link>
+        </li>
+      ))}
     </div>
   );
 };
 
-export default Blog;
+export default BlogPage;
